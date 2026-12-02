@@ -114,3 +114,51 @@
     applyTheme(currentTheme() === "dark" ? "light" : "dark");
   });
 })();
+
+/* ==========================================================================
+   4. Filtro dinâmico de projetos por categoria
+   ========================================================================== */
+(function initProjectFilter() {
+  "use strict";
+
+  var buttons = document.querySelectorAll(".filter-btn");
+  var cards = document.querySelectorAll("#project-list .project-card");
+  var status = document.getElementById("filter-status");
+  if (!buttons.length || !cards.length) return;
+
+  function applyFilter(filter, label) {
+    var visible = 0;
+
+    cards.forEach(function (card) {
+      // Um projeto pode pertencer a mais de uma categoria (ex.: "fullstack dados-ia")
+      var categories = (card.getAttribute("data-category") || "").split(" ");
+      var show = filter === "todos" || categories.indexOf(filter) !== -1;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    buttons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.getAttribute("data-filter") === filter));
+    });
+
+    if (status) {
+      var noun = visible === 1 ? "projeto" : "projetos";
+      status.textContent = filter === "todos"
+        ? "Exibindo " + visible + " " + noun
+        : "Exibindo " + visible + " " + noun + " em " + label;
+    }
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      applyFilter(button.getAttribute("data-filter"), button.textContent.trim());
+    });
+  });
+
+  // Links de repositório ainda não publicados não devem navegar
+  document.querySelectorAll(".project-link.is-pending").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+    });
+  });
+})();
