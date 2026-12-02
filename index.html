@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nunno Wakiyama | Engenharia de Software Full-Stack, Dados &amp; IA</title>
-  <meta name="description" content="Portfólio de Nunno Wakiyama, estudante de Ciência da Computação com atuação em engenharia de software full-stack, dados e inteligência artificial.">
+  <title>Nunno Wakiyama | Full-Stack, Dados e IA</title>
+  <meta name="description" content="Portfólio de Nunno Wakiyama, estudante de Ciência da Computação na CESAR School e estagiário na Visagio (VDev) e na Yames Brazil.">
   <meta name="author" content="Nunno Wakiyama Diniz Carvalho">
   <meta name="theme-color" content="#0D1B2A">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Press+Start+2P&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/init.js"></script>
   <script src="js/main.js" defer></script>
@@ -21,8 +21,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">NW</span>
-        <span class="brand-text">Nunno Wakiyama <span class="brand-role">Full-Stack · Dados &amp; IA</span></span>
+        <img src="assets/avatar-nunno.jpg" alt="" width="34" height="34">
+        Nunno Wakiyama
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
@@ -47,232 +47,122 @@
   </header>
 
   <main id="conteudo">
-    <!-- Hero executivo -->
-    <section class="hero" aria-labelledby="hero-titulo">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">Recife, PE — Brasil</p>
-          <h1 id="hero-titulo">Nunno Wakiyama</h1>
-          <p class="hero-headline">Estudante de Ciência da Computação | Engenharia de Software Full-Stack, Dados &amp; IA</p>
-          <p class="hero-typed" aria-hidden="true"><span class="hero-typed-prompt">&gt;</span> construo <span class="typed-text" data-words="APIs REST|interfaces em React|pipelines de dados|agentes de IA">APIs REST</span><span class="typed-cursor"></span></p>
-          <p class="hero-summary">
-            Desenvolvo aplicações web completas, pipelines de dados e agentes de IA generativa
-            com foco em resultado de negócio: APIs REST com Python, interfaces em React e
-            TypeScript, arquitetura Lakehouse e soluções com RAG e Text-to-SQL.
-          </p>
-          <div class="btn-group">
-            <a class="btn btn-primary" href="projetos.html">
-              Ver projetos
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="btn btn-secondary" href="contato.html">Entrar em contato</a>
-          </div>
-        </div>
-
-        <aside class="hero-panel" aria-labelledby="painel-titulo">
-          <h2 id="painel-titulo">Panorama atual</h2>
-          <dl class="status-list">
-            <div>
-              <dt>Atuação</dt>
-              <dd>Estagiário — Visagio (VDev)</dd>
-              <dd>Estagiário de Dados e Negócios — Yames Brazil / Yames Agrícola</dd>
-            </div>
-            <div>
-              <dt>Formação</dt>
-              <dd>Bacharelado em Ciência da Computação — CESAR School</dd>
-            </div>
-            <div>
-              <dt>Foco técnico</dt>
-              <dd>Full-Stack, Engenharia de Dados e IA Generativa</dd>
-            </div>
-          </dl>
-        </aside>
+    <!-- Apresentação -->
+    <section class="container intro" aria-labelledby="titulo">
+      <div>
+        <h1 id="titulo">Nunno Wakiyama</h1>
+        <p class="intro-lede">Estudo Ciência da Computação na CESAR School e sou estagiário na Visagio (VDev) e na Yames Brazil, aqui em Recife.</p>
+        <p class="intro-text">
+          Trabalho principalmente com Python e React: APIs, pipelines de dados e agentes de IA
+          que respondem perguntas consultando bancos de dados. Antes disso, na iniciação científica
+          (PIBIC), treinei uma rede neural para identificar patologias em fachadas de prédios,
+          pesquisa que apresentei no <mark>IBRACON 2025</mark>.
+        </p>
+        <ul class="inline-links">
+          <li><a class="arrow-link" href="projetos.html">Ver projetos</a></li>
+          <li><a class="ext-link" href="https://github.com/nunnowdc" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+          <li><a class="ext-link" href="https://www.linkedin.com/in/nunnowakiyama/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+      <div class="photo-frame">
+        <img src="assets/foto-nunno.jpg" alt="Foto de Nunno Wakiyama sorrindo, usando camiseta verde e o cordão vermelho da CESAR School" width="640" height="800">
       </div>
     </section>
 
-    <!-- Indicadores de destaque -->
-    <section class="section" aria-labelledby="indicadores-titulo">
-      <div class="container">
-        <h2 id="indicadores-titulo" class="visually-hidden">Indicadores de destaque</h2>
-        <dl class="metrics">
-          <div class="metric">
-            <dt>Projetos desenvolvidos</dt>
-            <dd>7</dd>
-          </div>
-          <div class="metric">
-            <dt>Frentes de atuação</dt>
-            <dd>3</dd>
-          </div>
-          <div class="metric">
-            <dt>Certificações e participações</dt>
-            <dd>4</dd>
-          </div>
-          <div class="metric">
-            <dt>Tecnologias no stack</dt>
-            <dd>50+</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- Áreas de atuação -->
-    <section class="section section--muted" aria-labelledby="areas-titulo">
-      <div class="container">
-        <div class="section-header">
+    <!-- Momento atual -->
+    <section class="container section" aria-labelledby="agora-titulo">
+      <h2 id="agora-titulo">Agora</h2>
+      <ul class="rows">
+        <li>
+          <p class="row-meta">desde <time datetime="2026-12-01">12/2026</time></p>
           <div>
-            <p class="eyebrow">Competências</p>
-            <h2 id="areas-titulo">Áreas de atuação</h2>
-            <p class="section-intro">Três frentes complementares que conectam produto, dados e inteligência artificial.</p>
+            <p class="row-title">Visagio (VDev)</p>
+            <p class="row-sub">Estagiário.</p>
           </div>
-        </div>
-
-        <div class="card-grid card-grid--3">
-          <article class="card">
-            <div class="card-icon">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M9 9l-2 2 2 2M15 9l2 2-2 2"/></svg>
-            </div>
-            <h3>Engenharia Full-Stack</h3>
-            <p>APIs REST com FastAPI e Django, interfaces reativas em React, Next.js e TypeScript, testes automatizados e CI/CD com GitHub Actions.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
-            </div>
-            <h3>Dados &amp; Analytics</h3>
-            <p>Pipelines Lakehouse na Arquitetura Medalhão com Databricks e PySpark, modelagem dimensional, PostgreSQL e dashboards em Power BI.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
-            </div>
-            <h3>IA Generativa &amp; Visão Computacional</h3>
-            <p>Agentes com RAG e Text-to-SQL usando LangGraph e PydanticAI, além de modelos de Deep Learning para classificação de imagens.</p>
-          </article>
-        </div>
-      </div>
+        </li>
+        <li>
+          <p class="row-meta">desde <time datetime="2026-02">02/2026</time></p>
+          <div>
+            <p class="row-title">Yames Brazil / Yames Agrícola</p>
+            <p class="row-sub">Estagiário de Dados e Negócios: dashboards em Power BI, banco em PostgreSQL (Supabase) e uma aplicação full-stack de precificação de exportações.</p>
+          </div>
+        </li>
+        <li>
+          <p class="row-meta">desde <time datetime="2026-08">08/2026</time></p>
+          <div>
+            <p class="row-title">CESAR School</p>
+            <p class="row-sub">Bacharelado em Ciência da Computação, depois de 6 períodos na UNICAP.</p>
+          </div>
+        </li>
+      </ul>
     </section>
 
-    <!-- Prévia dos principais projetos -->
-    <section class="section" aria-labelledby="destaques-titulo">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">Portfólio</p>
-            <h2 id="destaques-titulo">Projetos em destaque</h2>
-            <p class="section-intro">Uma seleção de projetos que combinam engenharia de software, dados e IA.</p>
-          </div>
-          <a class="text-link" href="projetos.html">
-            Ver todos os projetos
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-
-        <div class="card-grid">
-          <article class="card project-card">
-            <p class="project-meta"><span class="project-category">Full-Stack · Dados &amp; IA</span></p>
-            <h3>V-Energy Grid 360</h3>
-            <p>Portal analítico e operacional para o setor elétrico com indicadores de receita e continuidade (DEC/FEC), visão 360° de unidades consumidoras, fila de inspeção e agente de IA conversacional com RAG e Text-to-SQL.</p>
-            <ul class="badge-list" aria-label="Tecnologias">
-              <li class="badge">FastAPI</li>
-              <li class="badge">React</li>
-              <li class="badge">PostgreSQL + pgvector</li>
-              <li class="badge">LangGraph</li>
-              <li class="badge">Docker</li>
-            </ul>
-            <div class="project-footer">
-              <a class="text-link project-link" href="https://github.com/nunnowdc/v-energy-grid-360" target="_blank" rel="noopener noreferrer">
-                Repositório no GitHub<span class="visually-hidden"> (abre em nova aba)</span>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
-              </a>
+    <!-- Projetos selecionados -->
+    <section class="container section" aria-labelledby="projetos-titulo">
+      <h2 id="projetos-titulo">Projetos selecionados</h2>
+      <div>
+        <div class="project-list">
+          <article class="project-card project-card--featured">
+            <p class="project-meta">
+              <span class="project-category">Pesquisa · PIBIC</span>
+              <span><time datetime="2024-08">08/2024</time> a <time datetime="2025-08">08/2025</time></span>
+            </p>
+            <div class="project-body">
+              <h3>Visão computacional para detectar patologias em fachadas prediais</h3>
+              <p>CNN que classifica 5 tipos de manifestação patológica em edificações, treinada com Transfer Learning e Fine-Tuning e validada num app mobile com fotos reais. Apresentada no <mark>IBRACON 2025</mark>.</p>
+              <p class="project-tech">Python / TensorFlow / Keras / Google Colab</p>
             </div>
+            <a class="project-link arrow-link" href="projetos.html#pibic">Detalhes</a>
           </article>
 
-          <article class="card project-card">
+          <article class="project-card">
+            <p class="project-meta"><span class="project-category">Full-Stack · IA</span></p>
+            <div class="project-body">
+              <h3>V-Energy Grid 360</h3>
+              <p>Portal para o setor elétrico com indicadores de receita e continuidade (DEC/FEC), visão 360° de unidades consumidoras, fila de inspeção e um agente conversacional com RAG e Text-to-SQL.</p>
+              <p class="project-tech">FastAPI / React / PostgreSQL + pgvector / LangGraph / Docker</p>
+            </div>
+            <a class="project-link ext-link" href="https://github.com/nunnowdc/v-energy-grid-360" target="_blank" rel="noopener noreferrer">Código<span class="visually-hidden"> do V-Energy Grid 360 no GitHub (abre em nova aba)</span></a>
+          </article>
+
+          <article class="project-card">
             <p class="project-meta"><span class="project-category">Full-Stack</span></p>
-            <h3>CineRocket</h3>
-            <p>Plataforma full-stack de catálogo e avaliação de filmes inspirada no Letterboxd, com busca reativa, filtros combináveis, watchlist persistente, média ponderada incremental e suíte de testes automatizados.</p>
-            <ul class="badge-list" aria-label="Tecnologias">
-              <li class="badge">React 19</li>
-              <li class="badge">TypeScript</li>
-              <li class="badge">CSS Modules</li>
-              <li class="badge">FastAPI</li>
-              <li class="badge">SQLAlchemy</li>
-            </ul>
-            <div class="project-footer">
-              <a class="text-link project-link" href="https://github.com/nunnowdc/Atividade-DEV-Rocket-Lab-26.2" target="_blank" rel="noopener noreferrer">
-                Repositório no GitHub<span class="visually-hidden"> (abre em nova aba)</span>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
-              </a>
+            <div class="project-body">
+              <h3>CineRocket</h3>
+              <p>Catálogo e avaliação de filmes no estilo Letterboxd: busca reativa, filtros combináveis, watchlist persistente, média ponderada incremental e testes automatizados.</p>
+              <p class="project-tech">React 19 / TypeScript / CSS Modules / FastAPI / SQLAlchemy</p>
             </div>
+            <a class="project-link ext-link" href="https://github.com/nunnowdc/Atividade-DEV-Rocket-Lab-26.2" target="_blank" rel="noopener noreferrer">Código<span class="visually-hidden"> do CineRocket no GitHub (abre em nova aba)</span></a>
           </article>
 
-          <article class="card project-card">
-            <p class="project-meta"><span class="project-category">Dados &amp; IA</span></p>
-            <h3>CineData Analytics — Pipeline Lakehouse</h3>
-            <p>Pipeline de Engenharia de Dados end-to-end no Databricks seguindo a Arquitetura Medalhão (Bronze → Silver → Gold), modelagem dimensional em Star Schema, ingestão da API PTAX (Banco Central) e base de contexto para RAG.</p>
-            <ul class="badge-list" aria-label="Tecnologias">
-              <li class="badge">Databricks</li>
-              <li class="badge">PySpark</li>
-              <li class="badge">Delta Lake</li>
-              <li class="badge">SQL</li>
-            </ul>
-            <div class="project-footer">
-              <a class="text-link project-link" href="https://github.com/nunnowdc/Projeto-CineData-Analytics-RocketLab-2026.2" target="_blank" rel="noopener noreferrer">
-                Repositório no GitHub<span class="visually-hidden"> (abre em nova aba)</span>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
-              </a>
+          <article class="project-card">
+            <p class="project-meta"><span class="project-category">Dados</span></p>
+            <div class="project-body">
+              <h3>CineData Analytics: pipeline Lakehouse</h3>
+              <p>Pipeline no Databricks na Arquitetura Medalhão (Bronze, Silver, Gold), com modelagem em Star Schema, ingestão da API PTAX do Banco Central e base de contexto para RAG.</p>
+              <p class="project-tech">Databricks / PySpark / Delta Lake / SQL</p>
             </div>
+            <a class="project-link ext-link" href="https://github.com/nunnowdc/Projeto-CineData-Analytics-RocketLab-2026.2" target="_blank" rel="noopener noreferrer">Código<span class="visually-hidden"> do CineData Analytics no GitHub (abre em nova aba)</span></a>
           </article>
         </div>
-      </div>
-    </section>
-
-    <!-- Chamada para contato -->
-    <section class="section" aria-labelledby="cta-titulo">
-      <div class="container">
-        <div class="cta">
-          <div>
-            <h2 id="cta-titulo">Vamos conversar?</h2>
-            <p>Estou aberto a oportunidades de estágio, projetos e colaborações em engenharia de software, dados e IA.</p>
-          </div>
-          <a class="btn" href="contato.html">Entrar em contato</a>
-        </div>
+        <p class="projects-aside"><a class="arrow-link" href="projetos.html">Todos os projetos</a></p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="index.html">
-          <span class="brand-mark" aria-hidden="true">NW</span>
-          <span class="brand-text">Nunno Wakiyama</span>
-        </a>
-        <p>Engenharia de software full-stack, dados e inteligência artificial aplicadas a problemas reais de negócio.</p>
-      </div>
-      <nav aria-label="Mapa do site">
-        <p class="footer-title">Navegação</p>
-        <ul class="footer-links">
-          <li><a href="index.html">Início</a></li>
-          <li><a href="sobre.html">Sobre</a></li>
-          <li><a href="projetos.html">Projetos</a></li>
-          <li><a href="contato.html">Contato</a></li>
+    <div class="container">
+      <address>
+        <p class="footer-cta">Quer conversar? Me manda um e-mail: <a href="mailto:nunnowdcarvalho@gmail.com">nunnowdcarvalho@gmail.com</a></p>
+      </address>
+      <div class="footer-bottom">
+        <p>© 2026 Nunno Wakiyama · Recife, PE</p>
+        <ul class="inline-links">
+          <li><a class="ext-link" href="https://github.com/nunnowdc" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+          <li><a class="ext-link" href="https://www.linkedin.com/in/nunnowakiyama/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (abre em nova aba)</span></a></li>
         </ul>
-      </nav>
-      <div>
-        <p class="footer-title">Contato</p>
-        <address>
-          <ul class="footer-links">
-            <li><a href="mailto:nunnowdcarvalho@gmail.com">nunnowdcarvalho@gmail.com</a></li>
-            <li><a href="https://www.linkedin.com/in/nunnowakiyama/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (abre em nova aba)</span></a></li>
-            <li><a href="https://github.com/nunnowdc" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (abre em nova aba)</span></a></li>
-          </ul>
-        </address>
       </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>© 2026 Nunno Wakiyama. Todos os direitos reservados.</p>
-      <p>Desenvolvido com HTML5, CSS3 e JavaScript puro.</p>
     </div>
   </footer>
 </body>
