@@ -234,3 +234,136 @@
     });
   });
 })();
+
+/* ==========================================================================
+   6. Validação interativa do formulário de contato
+   ========================================================================== */
+(function initContactForm() {
+  "use strict";
+
+  var form = document.getElementById("contact-form");
+  if (!form) return;
+
+  var feedback = document.getElementById("form-feedback");
+  var message = form.elements.mensagem;
+  var counter = document.getElementById("mensagem-contador");
+  var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  // Regras de validação por campo: retornam a mensagem de erro ou "" se válido
+  var rules = {
+    nome: function (value) {
+      if (!value) return "Informe seu nome.";
+      if (value.length < 3) return "O nome deve ter pelo menos 3 caracteres.";
+      return "";
+    },
+    email: function (value) {
+      if (!value) return "Informe seu e-mail.";
+      if (!EMAIL_PATTERN.test(value)) return "Informe um e-mail válido, como nome@empresa.com.";
+      return "";
+    },
+    assunto: function (value) {
+      return value ? "" : "Selecione um assunto.";
+    },
+    mensagem: function (value) {
+      if (!value) return "Escreva sua mensagem.";
+      if (value.length < 20) return "A mensagem deve ter pelo menos 20 caracteres (faltam " + (20 - value.length) + ").";
+      return "";
+    }
+  };
+
+  function validateField(field) {
+    var rule = rules[field.name];
+    if (!rule) return true;
+
+    var error = rule(field.value.trim());
+    var wrapper = field.closest(".field");
+    var errorEl = document.getElementById(field.name + "-erro");
+
+    wrapper.classList.toggle("has-error", Boolean(error));
+    wrapper.classList.toggle("is-valid", !error);
+    field.setAttribute("aria-invalid", String(Boolean(error)));
+    if (errorEl) errorEl.textContent = error;
+    return !error;
+  }
+
+  function showFeedback(type, text) {
+    feedback.hidden = false;
+    feedback.className = "form-feedback " + (type === "success" ? "is-success" : "is-error");
+    feedback.textContent = text;
+  }
+
+  function updateCounter() {
+    if (counter) counter.textContent = String(message.value.length);
+  }
+
+  // Valida ao sair do campo e revalida enquanto o usuário corrige
+  Object.keys(rules).forEach(function (name) {
+    var field = form.elements[name];
+    field.addEventListener("blur", function () {
+      validateField(field);
+    });
+    field.addEventListener("input", function () {
+      var wrapper = field.closest(".field");
+      if (wrapper.classList.contains("has-error") || wrapper.classList.contains("is-valid")) {
+        validateField(field);
+      }
+    });
+    field.addEventListener("change", function () {
+      validateField(field);
+    });
+  });
+
+  message.addEventListener("input", updateCounter);
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    var firstInvalid = null;
+    Object.keys(rules).forEach(function (name) {
+      var field = form.elements[name];
+      if (!validateField(field) && !firstInvalid) firstInvalid = field;
+    });
+
+    if (firstInvalid) {
+      showFeedback("error", "Revise os campos destacados antes de enviar.");
+      firstInvalid.focus();
+      return;
+    }
+
+    // Monta o e-mail e abre o cliente de e-mail do visitante
+    var data = {
+      nome: form.elements.nome.value.trim(),
+      email: form.elements.email.value.trim(),
+      empresa: form.elements.empresa.value.trim(),
+      assunto: form.elements.assunto.value,
+      mensagem: message.value.trim()
+    };
+
+    var body = [
+      "Nome: " + data.nome,
+      "E-mail: " + data.email,
+      data.empresa ? "Empresa: " + data.empresa : "",
+      "",
+      data.mensagem
+    ].filter(function (line, index) {
+      return line !== "" || index === 3;
+    }).join("\n");
+
+    var mailto = "mailto:nunnowdcarvalho@gmail.com" +
+      "?subject=" + encodeURIComponent("[Portfólio] " + data.assunto + " — " + data.nome) +
+      "&body=" + encodeURIComponent(body);
+
+    showFeedback("success", "Mensagem validada, " + data.nome.split(" ")[0] + "! Seu aplicativo de e-mail será aberto para concluir o envio.");
+
+    form.reset();
+    updateCounter();
+    form.querySelectorAll(".field").forEach(function (wrapper) {
+      wrapper.classList.remove("is-valid", "has-error");
+    });
+    form.querySelectorAll("[aria-invalid]").forEach(function (field) {
+      field.removeAttribute("aria-invalid");
+    });
+
+    window.location.href = mailto;
+  });
+})();
