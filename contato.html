@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Press+Start+2P&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Press+Start+2P&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/init.js"></script>
   <script src="js/main.js" defer></script>
@@ -50,9 +50,8 @@
     <!-- Cabeçalho da página -->
     <section class="page-header" aria-labelledby="pagina-titulo">
       <div class="container">
-        <p class="eyebrow">Contato</p>
-        <h1 id="pagina-titulo">Vamos conversar</h1>
-        <p class="page-lead">Para oportunidades de estágio, projetos ou colaborações, utilize um dos canais diretos ou envie uma mensagem pelo formulário.</p>
+        <h1 id="pagina-titulo">Contato</h1>
+        <p class="page-lead">Estou aberto a conversar sobre estágio, projetos e pesquisa. Use um dos canais abaixo ou o formulário.</p>
       </div>
     </section>
 
@@ -61,7 +60,7 @@
         <!-- Canais diretos -->
         <div class="panel">
           <h2 id="canais-titulo">Canais diretos</h2>
-          <p class="panel-intro">Respondo preferencialmente por e-mail ou LinkedIn.</p>
+          <p class="panel-intro">E-mail e LinkedIn são os jeitos mais rápidos de falar comigo.</p>
 
           <address>
             <ul class="channel-list">
@@ -124,7 +123,7 @@
                 </span>
                 <span class="channel-info">
                   <span class="channel-label">Localização</span>
-                  <span>Recife, PE — Brasil</span>
+                  <span>Recife, PE</span>
                 </span>
               </li>
             </ul>
@@ -134,7 +133,7 @@
         <!-- Formulário de contato -->
         <div class="panel">
           <h2 id="form-titulo">Envie uma mensagem</h2>
-          <p class="panel-intro">Campos marcados como opcionais podem ficar em branco.</p>
+          <p class="panel-intro">Só o campo Empresa é opcional.</p>
 
           <form class="contact-form" id="contact-form" action="mailto:nunnowdcarvalho@gmail.com" method="post" enctype="text/plain" novalidate aria-labelledby="form-titulo">
             <div class="form-row">
@@ -171,14 +170,14 @@
             <div class="field">
               <label for="mensagem">Mensagem</label>
               <textarea id="mensagem" name="mensagem" rows="6" required minlength="20" maxlength="1000" aria-describedby="mensagem-dica mensagem-erro"></textarea>
-              <p class="field-hint" id="mensagem-dica"><span id="mensagem-contador">0</span>/1000 caracteres — mínimo de 20.</p>
+              <p class="field-hint" id="mensagem-dica"><span id="mensagem-contador">0</span>/1000 caracteres, mínimo de 20.</p>
               <p class="field-error" id="mensagem-erro"></p>
             </div>
 
             <div class="form-feedback" id="form-feedback" role="status" hidden></div>
 
             <div class="form-footer">
-              <p class="form-note">Ao enviar, seu aplicativo de e-mail será aberto com a mensagem já preenchida.</p>
+              <p class="form-note">O envio abre o seu aplicativo de e-mail com a mensagem já preenchida.</p>
               <button class="btn btn-primary" type="submit">
                 Enviar mensagem
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -200,7 +199,7 @@
           <span class="brand-mark" aria-hidden="true">NW</span>
           <span class="brand-text">Nunno Wakiyama</span>
         </a>
-        <p>Engenharia de software full-stack, dados e inteligência artificial aplicadas a problemas reais de negócio.</p>
+        <p>Estudante de Ciência da Computação na CESAR School, em Recife.</p>
       </div>
       <nav aria-label="Mapa do site">
         <p class="footer-title">Navegação</p>
@@ -224,7 +223,7 @@
     </div>
     <div class="container footer-bottom">
       <p>© 2026 Nunno Wakiyama. Todos os direitos reservados.</p>
-      <p>Desenvolvido com HTML5, CSS3 e JavaScript puro.</p>
+      <p>Feito com HTML, CSS e JavaScript, sem frameworks.</p>
     </div>
   </footer>
 </body>

@@ -47,19 +47,18 @@
   --color-success: #4ade80;
   --color-danger: #ff6b6b;
   --color-header-bg: rgba(13, 27, 42, 0.9);
-  --color-grid-line: rgba(241, 245, 249, 0.035);
   --pixel-shadow-color: #ffc300;
-  --name-gradient: linear-gradient(90deg, #f85b1a 0%, #ffc300 100%);
 
   /* Ondas em degradê (mesmas cores do cabeçalho e rodapé do README) */
   --wave-header: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%230D1B2A'/%3E%3Cstop offset='.5' stop-color='%23F85B1A'/%3E%3Cstop offset='1' stop-color='%23FFC300'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 58C240 8 480 8 720 44s480 46 720-14V90H0z'/%3E%3C/svg%3E");
   --wave-footer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23FFC300'/%3E%3Cstop offset='.5' stop-color='%23F85B1A'/%3E%3Cstop offset='1' stop-color='%230D1B2A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 30c240 60 480 60 720 18S1200-6 1440 40V90H0z'/%3E%3C/svg%3E");
 
   /* Tipografia */
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-sans: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --font-display: "Archivo", "IBM Plex Sans", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
   /* Fonte pixel: usada apenas em textos sem acento (marca, números, títulos curtos) */
-  --font-pixel: "Press Start 2P", "JetBrains Mono", ui-monospace, monospace;
+  --font-pixel: "Press Start 2P", "IBM Plex Mono", ui-monospace, monospace;
 
   /* Escalas */
   --radius-sm: 2px;
@@ -93,9 +92,7 @@
   --color-success: #047857;
   --color-danger: #b91c1c;
   --color-header-bg: rgba(251, 247, 240, 0.92);
-  --color-grid-line: rgba(13, 27, 42, 0.05);
   --pixel-shadow-color: #0d1b2a;
-  --name-gradient: linear-gradient(90deg, #0d1b2a 0%, #1e3a8a 45%, #c2410c 100%);
   --shadow-sm: 0 1px 2px rgba(13, 27, 42, 0.05);
   --shadow: 0 1px 2px rgba(13, 27, 42, 0.05), 0 4px 12px rgba(13, 27, 42, 0.06);
 
@@ -139,9 +136,11 @@ h2,
 h3,
 h4 {
   margin: 0;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-stretch: 108%;
+  line-height: 1.2;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: var(--color-text);
 }
 
@@ -251,8 +250,6 @@ textarea {
   z-index: 100;
   background-color: var(--color-header-bg);
   border-bottom: 1px solid var(--color-border);
-  -webkit-backdrop-filter: saturate(160%) blur(8px);
-  backdrop-filter: saturate(160%) blur(8px);
 }
 
 .header-inner {
@@ -510,7 +507,7 @@ textarea {
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 1rem;
-  /* JetBrains Mono: a fonte pixel não tem maiúsculas acentuadas (Ê, Ó, Ç...) */
+  /* IBM Plex Mono: a fonte pixel não tem maiúsculas acentuadas (Ê, Ó, Ç...) */
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
@@ -533,9 +530,6 @@ textarea {
 .hero {
   position: relative;
   background-color: var(--color-surface);
-  background-image: linear-gradient(var(--color-grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
-  background-size: 32px 32px;
 }
 
 /* Onda em degradê marinho → laranja → dourado (como no README) */
@@ -603,11 +597,8 @@ textarea {
 
 .hero h1 {
   font-size: clamp(2.5rem, 6vw, 3.75rem);
-  letter-spacing: -0.03em;
-  background-image: var(--name-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
 }
 
 .hero-headline {
@@ -624,39 +615,6 @@ textarea {
   color: var(--color-text-muted);
 }
 
-/* Efeito de digitação (texto alternado pelo JavaScript) */
-.hero-typed {
-  margin-top: 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.9375rem;
-  color: var(--color-text-muted);
-}
-
-.hero-typed-prompt {
-  color: var(--color-primary);
-}
-
-.typed-text {
-  color: var(--color-highlight);
-  font-weight: 500;
-}
-
-.typed-cursor {
-  display: inline-block;
-  width: 0.6em;
-  height: 1.1em;
-  margin-left: 2px;
-  vertical-align: text-bottom;
-  background-color: var(--color-primary);
-  animation: cursor-blink 1s steps(1) infinite;
-}
-
-@keyframes cursor-blink {
-  50% {
-    opacity: 0;
-  }
-}
-/* Fim do efeito de digitação */
 
 .hero-panel {
   position: relative;
@@ -792,22 +750,6 @@ textarea {
 
 .card p {
   color: var(--color-text-muted);
-}
-
-.card-icon {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background-color: var(--color-surface-muted);
-  color: var(--color-primary);
-}
-
-.card-icon .icon {
-  width: 1.375rem;
-  height: 1.375rem;
 }
 
 /* Card de projeto */
@@ -1200,11 +1142,7 @@ textarea {
 .channel-icon {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background-color: var(--color-surface-muted);
+  width: 1.5rem;
   color: var(--color-primary);
 }
 
