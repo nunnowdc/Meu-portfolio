@@ -1,4 +1,4 @@
-# Portfólio — Nunno Wakiyama
+# Portfólio de Nunno Wakiyama
 
 Site de portfólio profissional de **Nunno Wakiyama**, estudante de Ciência da Computação com atuação em Engenharia de Software Full-Stack, Dados & IA.
 
@@ -17,7 +17,7 @@ A identidade segue o README do meu perfil no GitHub:
 | `#FFC300` dourado | Acento: números, rótulos e sombras |
 | `#1E3A8A` azul | Detalhes e degradês |
 
-Elementos de personalidade: ondas em degradê marinho → laranja → dourado no topo e no rodapé das páginas, a fonte pixel **Press Start 2P** em detalhes, sombras sólidas "pixeladas" em botões e cards, e um efeito de digitação no hero. O tema claro é opcional, em tons creme, com marinho e laranja queimado.
+Elementos de personalidade: ondas em degradê marinho → laranja → dourado no topo e no rodapé das páginas, números em fonte pixel (**Press Start 2P**), sombras sólidas em botões e cards e a foto de perfil no cabeçalho e na página "Sobre". O tema claro é opcional, em tons creme, com marinho e laranja queimado. A pesquisa PIBIC, apresentada no IBRACON 2025, aparece em destaque na página inicial, em "Sobre" e em "Projetos".
 
 ---
 
@@ -25,8 +25,8 @@ Elementos de personalidade: ondas em degradê marinho → laranja → dourado no
 
 | Página | Conteúdo |
 | --- | --- |
-| `index.html` | Hero com posicionamento profissional, indicadores de destaque, áreas de atuação, prévia dos principais projetos e chamada para contato. |
-| `sobre.html` | Resumo executivo, experiência profissional em timeline, formação acadêmica e idiomas, certificações e stack tecnológica por categoria. |
+| `index.html` | Apresentação, painel "Agora", alguns números, o que eu faço, projetos em destaque (com o PIBIC primeiro) e chamada para contato. |
+| `sobre.html` | Resumo com foto, experiência profissional em timeline, formação acadêmica e idiomas, certificações e stack tecnológica por categoria. |
 | `projetos.html` | Portfólio completo com filtro por área (Todos, Full-Stack, Dados & IA, Pesquisa / Visão Computacional) e links para os repositórios. |
 | `contato.html` | Canais diretos (e-mails, telefone, LinkedIn e GitHub) e formulário com validação em JavaScript. |
 
@@ -44,8 +44,9 @@ Meu-portfolio/
 │   ├── init.js         # Executado no <head>: aplica o tema (escuro padrão) antes da renderização
 │   └── main.js         # Recursos interativos
 ├── assets/
-│   ├── favicon.svg     # Ícone do site
-│   └── monograma.svg   # Imagem da página "Sobre"
+│   ├── favicon.svg      # Ícone do site
+│   ├── foto-nunno.jpg   # Foto de perfil (página "Sobre")
+│   └── avatar-nunno.jpg # Avatar do cabeçalho e do rodapé
 └── README.md
 ```
 
@@ -54,7 +55,7 @@ Meu-portfolio/
 - **HTML5 semântico**: `header`, `nav`, `main`, `section`, `article`, `aside`, `figure`, `figcaption`, `time`, `address`, `footer`, listas de definição (`dl`) e formulário com rótulos acessíveis.
 - **CSS3**: CSS Grid e Flexbox para o layout, custom properties (variáveis) para os temas, media queries para desktop, tablet e mobile, além de `prefers-reduced-motion`.
 - **JavaScript (Vanilla JS)**: módulos isolados em funções autoexecutáveis, sem dependências.
-- **Google Fonts**: Inter (textos e títulos), JetBrains Mono (badges e rótulos técnicos) e Press Start 2P (detalhes em pixel).
+- **Google Fonts**: Archivo (títulos), IBM Plex Sans (textos), IBM Plex Mono (badges e rótulos técnicos) e Press Start 2P (números em pixel).
 
 ## Recursos em JavaScript
 
@@ -63,8 +64,7 @@ Meu-portfolio/
 3. **Tema escuro/claro**: o escuro, nas cores do README, é o padrão e o claro é opcional. A escolha fica salva no `localStorage` e é aplicada antes da renderização, sem "piscar".
 4. **Filtro de projetos**: exibe os projetos por categoria, com estado `aria-pressed` nos botões e contador anunciado por leitores de tela (`aria-live`).
 5. **Copiar e-mail**: copia o e-mail para a área de transferência (Clipboard API com fallback) e mostra uma notificação.
-6. **Efeito de digitação**: alterna termos no hero ("APIs REST", "pipelines de dados"...) e fica desativado para quem prefere menos movimento (`prefers-reduced-motion`).
-7. **Validação do formulário**: valida em tempo real, sem recarregar a página, com mensagens de erro por campo, `aria-invalid`, contador de caracteres e foco no primeiro campo inválido. Após a validação, abre o aplicativo de e-mail com a mensagem preenchida.
+6. **Validação do formulário**: valida em tempo real, sem recarregar a página, com mensagens de erro por campo, `aria-invalid`, contador de caracteres e foco no primeiro campo inválido. Após a validação, abre o aplicativo de e-mail com a mensagem preenchida.
 
 ## Acessibilidade e qualidade
 
