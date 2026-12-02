@@ -624,6 +624,40 @@ textarea {
   color: var(--color-text-muted);
 }
 
+/* Efeito de digitação (texto alternado pelo JavaScript) */
+.hero-typed {
+  margin-top: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.hero-typed-prompt {
+  color: var(--color-primary);
+}
+
+.typed-text {
+  color: var(--color-highlight);
+  font-weight: 500;
+}
+
+.typed-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background-color: var(--color-primary);
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+/* Fim do efeito de digitação */
+
 .hero-panel {
   position: relative;
   z-index: 1;

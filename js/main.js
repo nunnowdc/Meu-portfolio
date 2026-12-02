@@ -368,3 +368,47 @@
   });
 })();
 
+/* ==========================================================================
+   7. Efeito de digitação no hero (inspirado no README do GitHub)
+   ========================================================================== */
+(function initTypewriter() {
+  "use strict";
+
+  var target = document.querySelector(".typed-text");
+  if (!target) return;
+
+  // Respeita quem prefere menos movimento: mantém o primeiro termo estático
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var words = target.getAttribute("data-words").split("|");
+  var wordIndex = 0;
+  var charCount = words[0].length;
+  var deleting = true;
+
+  var TYPE_DELAY = 85;
+  var DELETE_DELAY = 40;
+  var HOLD_DELAY = 1800;
+
+  function tick() {
+    var word = words[wordIndex];
+    var delay = deleting ? DELETE_DELAY : TYPE_DELAY;
+
+    charCount += deleting ? -1 : 1;
+    target.textContent = word.slice(0, charCount);
+
+    if (!deleting && charCount === word.length) {
+      // Palavra completa: aguarda antes de apagar
+      deleting = true;
+      delay = HOLD_DELAY;
+    } else if (deleting && charCount === 0) {
+      // Palavra apagada: passa para a próxima
+      deleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+      delay = 300;
+    }
+
+    setTimeout(tick, delay);
+  }
+
+  setTimeout(tick, HOLD_DELAY);
+})();
