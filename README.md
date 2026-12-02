@@ -17,7 +17,7 @@ A identidade segue o README do meu perfil no GitHub:
 | `#FFC300` dourado | Acento: números, rótulos e sombras |
 | `#1E3A8A` azul | Detalhes e degradês |
 
-Elementos de personalidade: ondas em degradê marinho → laranja → dourado no topo e no rodapé das páginas, números em fonte pixel (**Press Start 2P**), sombras sólidas em botões e cards e a foto de perfil no cabeçalho e na página "Sobre". O tema claro é opcional, em tons creme, com marinho e laranja queimado. A pesquisa PIBIC, apresentada no IBRACON 2025, aparece em destaque na página inicial, em "Sobre" e em "Projetos".
+Elementos de personalidade: ondas em degradê marinho → laranja → dourado no topo e no rodapé das páginas, números em fonte pixel (**Press Start 2P**), sombras sólidas em botões e cards, a foto de perfil na página "Sobre" e as logos das organizações na trajetória. O tema claro é opcional, em tons creme, com marinho e laranja queimado. A pesquisa PIBIC aparece em destaque na página inicial, em "Sobre" e em "Projetos", com o artigo completo em PDF publicado nos anais do 66º Congresso Brasileiro do Concreto (CBC2025), do IBRACON.
 
 ---
 
@@ -46,7 +46,9 @@ Meu-portfolio/
 ├── assets/
 │   ├── favicon.svg      # Ícone do site
 │   ├── foto-nunno.jpg   # Foto de perfil (página "Sobre")
-│   └── avatar-nunno.jpg # Avatar do cabeçalho e do rodapé
+│   ├── logos/           # Logos de VDev, Yames, CESAR School e UNICAP
+│   └── docs/
+│       └── artigo-pibic-cbc2025.pdf  # Artigo do PIBIC (CBC2025 / IBRACON)
 └── README.md
 ```
 
