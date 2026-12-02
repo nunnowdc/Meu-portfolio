@@ -236,7 +236,7 @@
 })();
 
 /* ==========================================================================
-   6. Validação interativa do formulário de contato
+   6. Validação e envio do formulário de contato (Web3Forms)
    ========================================================================== */
 (function initContactForm() {
   "use strict";
@@ -315,6 +315,27 @@
 
   message.addEventListener("input", updateCounter);
 
+  var submitButton = form.querySelector('button[type="submit"]');
+  var submitLabel = submitButton.querySelector(".btn-label");
+  var ENDPOINT = form.getAttribute("action");
+
+  function resetForm() {
+    form.reset();
+    updateCounter();
+    form.querySelectorAll(".field").forEach(function (wrapper) {
+      wrapper.classList.remove("is-valid", "has-error");
+    });
+    form.querySelectorAll("[aria-invalid]").forEach(function (field) {
+      field.removeAttribute("aria-invalid");
+    });
+  }
+
+  function setSending(sending) {
+    submitButton.disabled = sending;
+    submitButton.setAttribute("aria-busy", String(sending));
+    if (submitLabel) submitLabel.textContent = sending ? "Enviando..." : "Enviar mensagem";
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
 
@@ -330,41 +351,52 @@
       return;
     }
 
-    // Monta o e-mail e abre o cliente de e-mail do visitante
-    var data = {
-      nome: form.elements.nome.value.trim(),
-      email: form.elements.email.value.trim(),
-      empresa: form.elements.empresa.value.trim(),
-      assunto: form.elements.assunto.value,
-      mensagem: message.value.trim()
-    };
+    var nome = form.elements.nome.value.trim();
+    var primeiroNome = nome.split(" ")[0];
 
-    var body = [
-      "Nome: " + data.nome,
-      "E-mail: " + data.email,
-      data.empresa ? "Empresa: " + data.empresa : "",
-      "",
-      data.mensagem
-    ].filter(function (line, index) {
-      return line !== "" || index === 3;
-    }).join("\n");
+    // Campo-armadilha contra spam: pessoas não veem nem marcam; robôs costumam marcar
+    if (form.elements.botcheck.checked) {
+      showFeedback("success", "Mensagem enviada, " + primeiroNome + "!");
+      resetForm();
+      return;
+    }
 
-    var mailto = "mailto:nunnowdcarvalho@gmail.com" +
-      "?subject=" + encodeURIComponent("[Portfólio] " + data.assunto + " — " + data.nome) +
-      "&body=" + encodeURIComponent(body);
+    // Dados enviados ao Web3Forms, que encaminha a mensagem para o meu e-mail.
+    // FormData é um envio "simples" para o navegador: não exige checagem prévia de CORS.
+    var payload = new FormData();
+    payload.append("access_key", form.elements.access_key.value);
+    payload.append("subject", "[Portfólio] " + form.elements.assunto.value + " · " + nome);
+    payload.append("from_name", "Portfólio Nunno Wakiyama");
+    payload.append("nome", nome);
+    payload.append("email", form.elements.email.value.trim());
+    payload.append("empresa", form.elements.empresa.value.trim() || "(não informada)");
+    payload.append("assunto", form.elements.assunto.value);
+    payload.append("mensagem", message.value.trim());
 
-    showFeedback("success", "Mensagem validada, " + data.nome.split(" ")[0] + "! Seu aplicativo de e-mail será aberto para concluir o envio.");
+    setSending(true);
+    feedback.hidden = true;
 
-    form.reset();
-    updateCounter();
-    form.querySelectorAll(".field").forEach(function (wrapper) {
-      wrapper.classList.remove("is-valid", "has-error");
-    });
-    form.querySelectorAll("[aria-invalid]").forEach(function (field) {
-      field.removeAttribute("aria-invalid");
-    });
-
-    window.location.href = mailto;
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: payload
+    })
+      .then(function (response) {
+        return response.json().catch(function () {
+          return { success: false };
+        });
+      })
+      .then(function (result) {
+        if (!result.success) throw new Error(result.message || "Falha no envio");
+        showFeedback("success", "Mensagem enviada, " + primeiroNome + "! Vou responder no e-mail que você informou.");
+        resetForm();
+      })
+      .catch(function () {
+        showFeedback("error", "Não foi possível enviar agora. Tente de novo em instantes ou escreva direto para nunnowdcarvalho@gmail.com.");
+      })
+      .then(function () {
+        setSending(false);
+      });
   });
 })();
 

@@ -472,6 +472,13 @@ textarea {
   box-shadow: 0 0 0 var(--pixel-shadow-color);
 }
 
+/* Botão desativado enquanto a mensagem é enviada */
+.btn:disabled {
+  cursor: progress;
+  opacity: 0.7;
+  transform: none;
+}
+
 .btn-secondary {
   background-color: var(--color-surface);
   border-color: var(--color-border-strong);

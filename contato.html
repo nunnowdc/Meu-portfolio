@@ -134,7 +134,12 @@
           <h2 id="form-titulo">Envie uma mensagem</h2>
           <p class="panel-intro">Só o campo Empresa é opcional.</p>
 
-          <form class="contact-form" id="contact-form" action="mailto:nunnowdcarvalho@gmail.com" method="post" enctype="text/plain" novalidate aria-labelledby="form-titulo">
+          <!-- Envio pelo Web3Forms: a mensagem chega no meu e-mail sem sair da página.
+               A access_key é pública por natureza e só permite enviar mensagens para mim. -->
+          <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="post" novalidate aria-labelledby="form-titulo">
+            <input type="hidden" name="access_key" value="829582ea-8131-47a0-ade4-d85b36b83c51">
+            <input type="checkbox" name="botcheck" hidden>
+
             <div class="form-row">
               <div class="field">
                 <label for="nome">Nome completo</label>
@@ -176,9 +181,9 @@
             <div class="form-feedback" id="form-feedback" role="status" hidden></div>
 
             <div class="form-footer">
-              <p class="form-note">O envio abre o seu aplicativo de e-mail com a mensagem já preenchida.</p>
+              <p class="form-note">A mensagem chega direto no meu e-mail e eu respondo no endereço que você informar.</p>
               <button class="btn btn-primary" type="submit">
-                Enviar mensagem
+                <span class="btn-label">Enviar mensagem</span>
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </button>
             </div>
