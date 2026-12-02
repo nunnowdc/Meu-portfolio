@@ -1,4 +1,4 @@
-# Portfólio — Nunno Wakiyama
+# Portfólio de Nunno Wakiyama
 
 Site de portfólio profissional de **Nunno Wakiyama**, estudante de Ciência da Computação com atuação em Engenharia de Software Full-Stack, Dados & IA.
 
@@ -14,10 +14,10 @@ A identidade segue o README do meu perfil no GitHub:
 | --- | --- |
 | `#0D1B2A` azul-marinho | Fundo do tema escuro (padrão) |
 | `#F85B1A` laranja | Cor primária: botões, links e destaques |
-| `#FFC300` dourado | Acento: números, rótulos e sombras |
-| `#1E3A8A` azul | Detalhes e degradês |
+| `#FFC300` dourado | Destaques pontuais, como a marcação do IBRACON 2025 |
+| `#1E3A8A` azul | Detalhe na faixa do rodapé |
 
-Elementos de personalidade: ondas em degradê marinho → laranja → dourado no topo e no rodapé das páginas, a fonte pixel **Press Start 2P** em detalhes, sombras sólidas "pixeladas" em botões e cards, e um efeito de digitação no hero. O tema claro é opcional, em tons creme, com marinho e laranja queimado.
+O layout é editorial: títulos de seção na coluna da esquerda, conteúdo em linhas em vez de cards e texto em primeira pessoa. Títulos usam **Archivo** em largura expandida e o texto usa **IBM Plex Sans**/**IBM Plex Mono**. O tema claro é opcional, em tons de papel creme, com marinho e laranja queimado.
 
 ---
 
@@ -25,9 +25,9 @@ Elementos de personalidade: ondas em degradê marinho → laranja → dourado no
 
 | Página | Conteúdo |
 | --- | --- |
-| `index.html` | Hero com posicionamento profissional, indicadores de destaque, áreas de atuação, prévia dos principais projetos e chamada para contato. |
-| `sobre.html` | Resumo executivo, experiência profissional em timeline, formação acadêmica e idiomas, certificações e stack tecnológica por categoria. |
-| `projetos.html` | Portfólio completo com filtro por área (Todos, Full-Stack, Dados & IA, Pesquisa / Visão Computacional) e links para os repositórios. |
+| `index.html` | Apresentação com foto, o que estou fazendo agora e projetos selecionados, com a pesquisa PIBIC em destaque. |
+| `sobre.html` | Resumo, experiência profissional em timeline, formação e idiomas, certificações e eventos e stack por categoria. |
+| `projetos.html` | Todos os projetos com filtro por área (Todos, Full-Stack, Dados & IA, Pesquisa / Visão Computacional), o PIBIC em destaque e links para os repositórios. |
 | `contato.html` | Canais diretos (e-mails, telefone, LinkedIn e GitHub) e formulário com validação em JavaScript. |
 
 ## Estrutura de arquivos
@@ -45,16 +45,17 @@ Meu-portfolio/
 │   └── main.js         # Recursos interativos
 ├── assets/
 │   ├── favicon.svg     # Ícone do site
-│   └── monograma.svg   # Imagem da página "Sobre"
+│   ├── foto-nunno.jpg  # Foto de perfil (início e "Sobre")
+│   └── avatar-nunno.jpg # Avatar do cabeçalho
 └── README.md
 ```
 
 ## Tecnologias
 
-- **HTML5 semântico**: `header`, `nav`, `main`, `section`, `article`, `aside`, `figure`, `figcaption`, `time`, `address`, `footer`, listas de definição (`dl`) e formulário com rótulos acessíveis.
+- **HTML5 semântico**: `header`, `nav`, `main`, `section`, `article`, `aside`, `figure`, `figcaption`, `time`, `mark`, `address`, `footer`, listas de definição (`dl`) e formulário com rótulos acessíveis.
 - **CSS3**: CSS Grid e Flexbox para o layout, custom properties (variáveis) para os temas, media queries para desktop, tablet e mobile, além de `prefers-reduced-motion`.
 - **JavaScript (Vanilla JS)**: módulos isolados em funções autoexecutáveis, sem dependências.
-- **Google Fonts**: Inter (textos e títulos), JetBrains Mono (badges e rótulos técnicos) e Press Start 2P (detalhes em pixel).
+- **Google Fonts**: Archivo (títulos), IBM Plex Sans (texto) e IBM Plex Mono (datas, categorias e tecnologias).
 
 ## Recursos em JavaScript
 
@@ -63,8 +64,7 @@ Meu-portfolio/
 3. **Tema escuro/claro**: o escuro, nas cores do README, é o padrão e o claro é opcional. A escolha fica salva no `localStorage` e é aplicada antes da renderização, sem "piscar".
 4. **Filtro de projetos**: exibe os projetos por categoria, com estado `aria-pressed` nos botões e contador anunciado por leitores de tela (`aria-live`).
 5. **Copiar e-mail**: copia o e-mail para a área de transferência (Clipboard API com fallback) e mostra uma notificação.
-6. **Efeito de digitação**: alterna termos no hero ("APIs REST", "pipelines de dados"...) e fica desativado para quem prefere menos movimento (`prefers-reduced-motion`).
-7. **Validação do formulário**: valida em tempo real, sem recarregar a página, com mensagens de erro por campo, `aria-invalid`, contador de caracteres e foco no primeiro campo inválido. Após a validação, abre o aplicativo de e-mail com a mensagem preenchida.
+6. **Validação do formulário**: valida em tempo real, sem recarregar a página, com mensagens de erro por campo, `aria-invalid`, contador de caracteres e foco no primeiro campo inválido. Após a validação, abre o aplicativo de e-mail com a mensagem preenchida.
 
 ## Acessibilidade e qualidade
 
