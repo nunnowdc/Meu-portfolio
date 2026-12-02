@@ -76,20 +76,20 @@
 })();
 
 /* ==========================================================================
-   3. Alternância de tema (claro padrão / escuro) com persistência
+   3. Alternância de tema (escuro padrão / claro) com persistência
    ========================================================================== */
 (function initThemeToggle() {
   "use strict";
 
   var STORAGE_KEY = "portfolio-theme";
-  var THEME_COLORS = { light: "#0F4C81", dark: "#0B1120" };
+  var THEME_COLORS = { light: "#FBF7F0", dark: "#0D1B2A" };
   var root = document.documentElement;
   var button = document.querySelector(".theme-toggle");
   var metaThemeColor = document.querySelector('meta[name="theme-color"]');
   if (!button) return;
 
   function currentTheme() {
-    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    return root.getAttribute("data-theme") === "light" ? "light" : "dark";
   }
 
   // Atualiza rótulo acessível e cor da barra do navegador conforme o tema
@@ -367,3 +367,4 @@
     window.location.href = mailto;
   });
 })();
+
