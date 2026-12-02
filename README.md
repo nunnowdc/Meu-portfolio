@@ -25,7 +25,7 @@ Elementos de personalidade: ondas em degradê marinho → laranja → dourado no
 
 | Página | Conteúdo |
 | --- | --- |
-| `index.html` | Apresentação, painel "Agora", alguns números, o que eu faço, projetos em destaque (com o PIBIC primeiro) e chamada para contato. |
+| `index.html` | Apresentação, painel "Agora", o que eu faço, projetos em destaque (com o PIBIC primeiro) e chamada para contato. |
 | `sobre.html` | Resumo com foto, experiência profissional em timeline, formação acadêmica e idiomas, certificações e stack tecnológica por categoria. |
 | `projetos.html` | Portfólio completo com filtro por área (Todos, Full-Stack, Dados & IA, Pesquisa / Visão Computacional) e links para os repositórios. |
 | `contato.html` | Canais diretos (e-mails, telefone, LinkedIn e GitHub) e formulário com validação em JavaScript. |
@@ -46,7 +46,7 @@ Meu-portfolio/
 ├── assets/
 │   ├── favicon.svg      # Ícone do site
 │   ├── foto-nunno.jpg   # Foto de perfil (página "Sobre")
-│   ├── logos/           # Logos de VDev, Yames, CESAR School e UNICAP
+│   ├── logos/           # Logos de VDev, Yames, CESAR School, UNICAP e Senac
 │   └── docs/
 │       └── artigo-pibic-cbc2025.pdf  # Artigo do PIBIC (CBC2025 / IBRACON)
 └── README.md
