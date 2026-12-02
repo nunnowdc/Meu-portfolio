@@ -75,27 +75,49 @@
 
 /* Tema claro (opcional) — creme quente com marinho e laranja queimado */
 [data-theme="light"] {
-  --color-bg: #fbf7f0;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f5efe4;
-  --color-border: #e7dccb;
-  --color-border-strong: #d3c3a8;
+  --color-bg: #f6f1e7;
+  --color-surface: #fffdf8;
+  --color-surface-muted: #efe7d8;
+  --color-border: #e2d6c2;
+  --color-border-strong: #c9b796;
   --color-text: #0d1b2a;
-  --color-text-muted: #4a5a70;
+  --color-text-muted: #4b5a6e;
   --color-primary: #c2410c;
   --color-primary-hover: #9a3412;
   --color-on-primary: #ffffff;
-  --color-accent: #d97706;
-  --color-highlight: #c2410c;
-  --color-link: #c2410c;
+  --color-accent: #e0a100;
+  --color-highlight: #b45309;
+  --color-link: #b23a0a;
   --color-success: #047857;
   --color-danger: #b91c1c;
-  --color-header-bg: rgba(251, 247, 240, 0.92);
+  --color-header-bg: rgba(246, 241, 231, 0.94);
   --pixel-shadow-color: #0d1b2a;
-  --shadow-sm: 0 1px 2px rgba(13, 27, 42, 0.05);
-  --shadow: 0 1px 2px rgba(13, 27, 42, 0.05), 0 4px 12px rgba(13, 27, 42, 0.06);
+  --shadow-sm: 0 1px 2px rgba(74, 52, 20, 0.06);
+  --shadow: 0 1px 2px rgba(74, 52, 20, 0.06), 0 6px 16px rgba(74, 52, 20, 0.07);
 
   color-scheme: light;
+}
+
+/* No tema claro, o topo de cada página continua em azul-marinho com a onda do README:
+   as variáveis são redefinidas só dentro dessas faixas. */
+[data-theme="light"] .hero,
+[data-theme="light"] .page-header {
+  --color-surface: #0d1b2a;
+  --color-bg: #0a1624;
+  --color-surface-muted: #0a1624;
+  --color-border: #1e3450;
+  --color-border-strong: #2d4a6e;
+  --color-text: #f1f5f9;
+  --color-text-muted: #c3cedd;
+  --color-primary: #f85b1a;
+  --color-primary-hover: #ff7a3d;
+  --color-on-primary: #0d1b2a;
+  --color-accent: #ffc300;
+  --color-highlight: #ffc300;
+  --color-link: #ff8a4c;
+  --pixel-shadow-color: #ffc300;
+
+  color: var(--color-text);
 }
 
 /* 2. Reset e base -------------------------------------------------------- */

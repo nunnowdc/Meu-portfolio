@@ -82,7 +82,7 @@
   "use strict";
 
   var STORAGE_KEY = "portfolio-theme";
-  var THEME_COLORS = { light: "#FBF7F0", dark: "#0D1B2A" };
+  var THEME_COLORS = { light: "#F6F1E7", dark: "#0D1B2A" };
   var root = document.documentElement;
   var button = document.querySelector(".theme-toggle");
   var metaThemeColor = document.querySelector('meta[name="theme-color"]');
