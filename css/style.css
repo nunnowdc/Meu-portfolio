@@ -908,6 +908,13 @@ textarea {
   object-fit: cover;
 }
 
+/* Logo com fundo branco (ex.: Senac): aparece inteira, sem cortar */
+.org-logo--light {
+  padding: 2px;
+  background-color: #ffffff;
+  object-fit: contain;
+}
+
 .has-logo {
   display: flex;
   align-items: center;
