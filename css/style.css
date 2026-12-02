@@ -937,6 +937,21 @@ textarea {
   box-shadow: var(--shadow-sm);
 }
 
+/* Logo da organização ao lado do nome */
+.org-logo {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.has-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
 .timeline-period {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
