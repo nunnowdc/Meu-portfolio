@@ -74,3 +74,43 @@
     }
   });
 })();
+
+/* ==========================================================================
+   3. Alternância de tema (claro padrão / escuro) com persistência
+   ========================================================================== */
+(function initThemeToggle() {
+  "use strict";
+
+  var STORAGE_KEY = "portfolio-theme";
+  var THEME_COLORS = { light: "#0F4C81", dark: "#0B1120" };
+  var root = document.documentElement;
+  var button = document.querySelector(".theme-toggle");
+  var metaThemeColor = document.querySelector('meta[name="theme-color"]');
+  if (!button) return;
+
+  function currentTheme() {
+    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  // Atualiza rótulo acessível e cor da barra do navegador conforme o tema
+  function syncUI(theme) {
+    button.setAttribute("aria-label", theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro");
+    if (metaThemeColor) metaThemeColor.setAttribute("content", THEME_COLORS[theme]);
+  }
+
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    syncUI(theme);
+    try {
+      localStorage.setItem(STORAGE_KEY, theme);
+    } catch (error) {
+      // Sem persistência disponível: o tema vale apenas para a sessão atual.
+    }
+  }
+
+  syncUI(currentTheme());
+
+  button.addEventListener("click", function () {
+    applyTheme(currentTheme() === "dark" ? "light" : "dark");
+  });
+})();
