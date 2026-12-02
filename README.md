@@ -66,7 +66,7 @@ Meu-portfolio/
 3. **Tema escuro/claro**: o escuro, nas cores do README, é o padrão e o claro é opcional. A escolha fica salva no `localStorage` e é aplicada antes da renderização, sem "piscar".
 4. **Filtro de projetos**: exibe os projetos por categoria, com estado `aria-pressed` nos botões e contador anunciado por leitores de tela (`aria-live`).
 5. **Copiar e-mail**: copia o e-mail para a área de transferência (Clipboard API com fallback) e mostra uma notificação.
-6. **Validação do formulário**: valida em tempo real, sem recarregar a página, com mensagens de erro por campo, `aria-invalid`, contador de caracteres e foco no primeiro campo inválido. Após a validação, abre o aplicativo de e-mail com a mensagem preenchida.
+6. **Validação e envio do formulário**: valida em tempo real, sem recarregar a página, com mensagens de erro por campo, `aria-invalid`, contador de caracteres e foco no primeiro campo inválido. Depois, envia a mensagem pelo [Web3Forms](https://web3forms.com) com `fetch`, sem sair da página: mostra "Enviando..." durante o envio, confirma o sucesso, avisa em caso de falha (mantendo o texto digitado) e tem um campo-armadilha contra spam.
 
 ## Acessibilidade e qualidade
 
