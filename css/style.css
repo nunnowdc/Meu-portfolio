@@ -737,14 +737,6 @@ textarea {
   color: var(--color-text-muted);
 }
 
-/* Destaque em dourado (usado no PIBIC / IBRACON) */
-mark {
-  padding: 0.05em 0.4em;
-  background-color: #ffc300;
-  color: #0d1b2a;
-  font-weight: 600;
-}
-
 /* Card de projeto */
 .project-card {
   gap: 1rem;
