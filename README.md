@@ -17,7 +17,7 @@ A identidade segue o README do meu perfil no GitHub:
 | `#FFC300` dourado | Acento: números, rótulos e sombras |
 | `#1E3A8A` azul | Detalhes e degradês |
 
-Elementos de personalidade: ondas em degradê marinho → laranja → dourado no topo e no rodapé das páginas, números em fonte pixel (**Press Start 2P**), sombras sólidas em botões e cards, a foto de perfil na página "Sobre" e as logos das organizações na trajetória. O tema claro é opcional, em tons creme, com marinho e laranja queimado. A pesquisa PIBIC aparece em destaque na página inicial, em "Sobre" e em "Projetos", com o artigo completo em PDF publicado nos anais do 66º Congresso Brasileiro do Concreto (CBC2025), do IBRACON.
+Elementos de personalidade: ondas em degradê marinho → laranja → dourado no topo e no rodapé das páginas, sombras sólidas em botões e cards, a foto de perfil na página "Sobre" e as logos das organizações na trajetória. O tema claro é opcional: a página fica em tons de papel creme, e o topo de cada página continua em azul-marinho com a onda do README. A pesquisa PIBIC aparece em destaque na página inicial, em "Sobre" e em "Projetos", com o artigo completo em PDF publicado nos anais do 66º Congresso Brasileiro do Concreto (CBC2025), do IBRACON.
 
 ---
 
@@ -57,7 +57,7 @@ Meu-portfolio/
 - **HTML5 semântico**: `header`, `nav`, `main`, `section`, `article`, `aside`, `figure`, `figcaption`, `time`, `address`, `footer`, listas de definição (`dl`) e formulário com rótulos acessíveis.
 - **CSS3**: CSS Grid e Flexbox para o layout, custom properties (variáveis) para os temas, media queries para desktop, tablet e mobile, além de `prefers-reduced-motion`.
 - **JavaScript (Vanilla JS)**: módulos isolados em funções autoexecutáveis, sem dependências.
-- **Google Fonts**: Archivo (títulos), IBM Plex Sans (textos), IBM Plex Mono (badges e rótulos técnicos) e Press Start 2P (números em pixel).
+- **Google Fonts**: Archivo (títulos), IBM Plex Sans (textos), IBM Plex Mono (badges e rótulos técnicos) e Press Start 2P (título do painel "Agora", em pixel).
 
 ## Recursos em JavaScript
 
