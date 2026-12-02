@@ -6,6 +6,19 @@ Desenvolvido apenas com **HTML5, CSS3 e JavaScript puro**: sem frameworks e sem 
 
 🔗 **Acesse:** https://nunnowdc.github.io/Meu-portfolio/
 
+## Identidade visual
+
+A identidade segue o README do meu perfil no GitHub:
+
+| Cor | Uso |
+| --- | --- |
+| `#0D1B2A` azul-marinho | Fundo do tema escuro (padrão) |
+| `#F85B1A` laranja | Cor primária: botões, links e destaques |
+| `#FFC300` dourado | Acento: números, rótulos e sombras |
+| `#1E3A8A` azul | Detalhes e degradês |
+
+Elementos de personalidade: ondas em degradê marinho → laranja → dourado no topo e no rodapé das páginas, a fonte pixel **Press Start 2P** em detalhes, sombras sólidas "pixeladas" em botões e cards, e um efeito de digitação no hero. O tema claro é opcional, em tons creme, com marinho e laranja queimado.
+
 ---
 
 ## Páginas
@@ -28,7 +41,7 @@ Meu-portfolio/
 ├── css/
 │   └── style.css       # Toda a estilização (design tokens, layout, temas, responsividade)
 ├── js/
-│   ├── init.js         # Executado no <head>: aplica o tema salvo antes da renderização
+│   ├── init.js         # Executado no <head>: aplica o tema (escuro padrão) antes da renderização
 │   └── main.js         # Recursos interativos
 ├── assets/
 │   ├── favicon.svg     # Ícone do site
@@ -41,16 +54,17 @@ Meu-portfolio/
 - **HTML5 semântico**: `header`, `nav`, `main`, `section`, `article`, `aside`, `figure`, `figcaption`, `time`, `address`, `footer`, listas de definição (`dl`) e formulário com rótulos acessíveis.
 - **CSS3**: CSS Grid e Flexbox para o layout, custom properties (variáveis) para os temas, media queries para desktop, tablet e mobile, além de `prefers-reduced-motion`.
 - **JavaScript (Vanilla JS)**: módulos isolados em funções autoexecutáveis, sem dependências.
-- **Google Fonts**: Inter (textos e títulos) e JetBrains Mono (badges e rótulos técnicos).
+- **Google Fonts**: Inter (textos e títulos), JetBrains Mono (badges e rótulos técnicos) e Press Start 2P (detalhes em pixel).
 
 ## Recursos em JavaScript
 
 1. **Menu hambúrguer responsivo**: abre e fecha a navegação em telas menores, com `aria-expanded` e `aria-controls`. Fecha com `Esc`, com clique fora do menu ou ao escolher um link.
 2. **Link ativo automático**: identifica a página atual e aplica destaque visual e `aria-current="page"` ao link correspondente.
-3. **Tema claro/escuro**: o claro é o padrão e o escuro é opcional. A escolha fica salva no `localStorage` e é aplicada antes da renderização, sem "piscar".
+3. **Tema escuro/claro**: o escuro, nas cores do README, é o padrão e o claro é opcional. A escolha fica salva no `localStorage` e é aplicada antes da renderização, sem "piscar".
 4. **Filtro de projetos**: exibe os projetos por categoria, com estado `aria-pressed` nos botões e contador anunciado por leitores de tela (`aria-live`).
 5. **Copiar e-mail**: copia o e-mail para a área de transferência (Clipboard API com fallback) e mostra uma notificação.
-6. **Validação do formulário**: valida em tempo real, sem recarregar a página, com mensagens de erro por campo, `aria-invalid`, contador de caracteres e foco no primeiro campo inválido. Após a validação, abre o aplicativo de e-mail com a mensagem preenchida.
+6. **Efeito de digitação**: alterna termos no hero ("APIs REST", "pipelines de dados"...) e fica desativado para quem prefere menos movimento (`prefers-reduced-motion`).
+7. **Validação do formulário**: valida em tempo real, sem recarregar a página, com mensagens de erro por campo, `aria-invalid`, contador de caracteres e foco no primeiro campo inválido. Após a validação, abre o aplicativo de e-mail com a mensagem preenchida.
 
 ## Acessibilidade e qualidade
 
