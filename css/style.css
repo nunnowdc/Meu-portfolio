@@ -270,16 +270,6 @@ textarea {
   letter-spacing: -0.01em;
 }
 
-/* Avatar com a foto de perfil, no mesmo quadrado com sombra sólida da marca */
-.brand-avatar {
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 2px solid var(--color-primary);
-  border-radius: var(--radius-sm);
-  object-fit: cover;
-  box-shadow: 3px 3px 0 #1e3a8a;
-}
-
 .brand-text {
   display: flex;
   flex-direction: column;
