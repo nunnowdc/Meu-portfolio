@@ -162,3 +162,75 @@
     });
   });
 })();
+
+/* ==========================================================================
+   5. Copiar e-mail para a área de transferência
+   ========================================================================== */
+(function initCopyButtons() {
+  "use strict";
+
+  var buttons = document.querySelectorAll("[data-copy]");
+  var toast = document.getElementById("toast");
+  var toastTimer;
+  if (!buttons.length) return;
+
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove("is-visible");
+    }, 2600);
+  }
+
+  // Alternativa para navegadores sem a Clipboard API (ou fora de HTTPS)
+  function fallbackCopy(text) {
+    var helper = document.createElement("textarea");
+    helper.value = text;
+    helper.setAttribute("readonly", "");
+    helper.style.position = "fixed";
+    helper.style.opacity = "0";
+    document.body.appendChild(helper);
+    helper.select();
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (error) {
+      ok = false;
+    }
+    document.body.removeChild(helper);
+    return ok ? Promise.resolve() : Promise.reject(new Error("copy failed"));
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return fallbackCopy(text);
+      });
+    }
+    return fallbackCopy(text);
+  }
+
+  buttons.forEach(function (button) {
+    var label = button.querySelector(".copy-btn-text");
+
+    button.addEventListener("click", function () {
+      var value = button.getAttribute("data-copy");
+
+      copyText(value)
+        .then(function () {
+          button.classList.add("is-copied");
+          if (label) label.textContent = "Copiado";
+          showToast("E-mail copiado: " + value);
+          setTimeout(function () {
+            button.classList.remove("is-copied");
+            if (label) label.textContent = "Copiar";
+          }, 2600);
+        })
+        .catch(function () {
+          showToast("Não foi possível copiar. Selecione o e-mail manualmente.");
+        });
+    });
+  });
+})();
