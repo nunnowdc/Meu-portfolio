@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Press+Start+2P&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/init.js"></script>
   <script src="js/main.js" defer></script>
@@ -21,8 +21,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <img src="assets/avatar-nunno.jpg" alt="" width="34" height="34">
-        Nunno Wakiyama
+        <span class="brand-mark" aria-hidden="true">NW</span>
+        <span class="brand-text">Nunno Wakiyama <span class="brand-role">Full-Stack · Dados &amp; IA</span></span>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
@@ -47,173 +47,309 @@
   </header>
 
   <main id="conteudo">
-    <header class="container page-header">
-      <h1>Sobre</h1>
-    </header>
+    <!-- Cabeçalho da página -->
+    <section class="page-header" aria-labelledby="pagina-titulo">
+      <div class="container">
+        <p class="eyebrow">Sobre</p>
+        <h1 id="pagina-titulo">Trajetória profissional</h1>
+        <p class="page-lead">Formação em Ciência da Computação aliada à experiência prática em dados, negócios e desenvolvimento de software de ponta a ponta.</p>
+      </div>
+    </section>
 
-    <!-- Resumo -->
-    <section class="container about" aria-labelledby="resumo-titulo">
-      <figure>
-        <img src="assets/foto-nunno.jpg" alt="Foto de Nunno Wakiyama sorrindo, usando camiseta verde e o cordão vermelho da CESAR School" width="640" height="800">
-        <figcaption>Nunno Wakiyama Diniz Carvalho, Recife (PE)</figcaption>
-      </figure>
+    <!-- Resumo executivo -->
+    <section class="section" aria-labelledby="resumo-titulo">
+      <div class="container profile-grid">
+        <figure class="profile-figure">
+          <img src="assets/monograma.svg" alt="Monograma NW em laranja e dourado sobre azul-marinho, com a inscrição Recife, PE" width="240" height="280">
+          <figcaption>Nunno Wakiyama Diniz Carvalho — Recife, PE</figcaption>
+        </figure>
 
-      <div class="about-text">
-        <h2 id="resumo-titulo">Resumo</h2>
-        <p>
-          Sou graduando em Ciência da Computação na <strong>CESAR School</strong>, onde entrei por
-          transferência externa depois de cursar 6 períodos na UNICAP. Hoje sou
-          <strong>estagiário na Visagio (VDev)</strong> e <strong>estagiário de Dados e Negócios na
-          Yames Brazil / Yames Agrícola</strong>. Na Yames, trabalho com automação de coleta de dados,
-          modelos paramétricos, banco de dados em nuvem e uma aplicação full-stack de precificação
-          de exportações.
-        </p>
-        <p>
-          Já construí APIs REST com Python (FastAPI e Django), interfaces em React, Next.js e
-          TypeScript, bancos relacionais e vetoriais (PostgreSQL, Supabase e pgvector), testes
-          automatizados, CI com GitHub Actions e um motor de otimização combinatória para grade
-          horária. Em dados e IA, montei pipelines Lakehouse na Arquitetura Medalhão
-          (Databricks e PySpark) e agentes de IA generativa com RAG e Text-to-SQL.
-        </p>
-        <p>
-          Na iniciação científica (<strong>PIBIC</strong>, 2024 a 2025), desenvolvi um modelo de
-          visão computacional que identifica patologias em fachadas prediais. A pesquisa foi
-          apresentada no <mark>IBRACON 2025</mark>.
-          <a class="arrow-link" href="projetos.html#pibic">Ver o projeto</a>
-        </p>
+        <div class="profile-text">
+          <h2 id="resumo-titulo">Resumo executivo</h2>
+          <p>
+            Graduando em Ciência da Computação na <strong>CESAR School</strong> (ingresso via transferência
+            externa após cursar 6 períodos na UNICAP). Atualmente sou <strong>Estagiário na Visagio (VDev)</strong>
+            e <strong>Estagiário de Dados e Negócios na Yames Brazil / Yames Agrícola</strong>, onde trabalho com
+            automação de coleta de dados, modelos paramétricos, arquitetura em nuvem e desenvolvimento
+            full-stack voltado à inteligência e precificação financeira.
+          </p>
+          <p>
+            Tenho experiência prática na construção de APIs REST com Python (FastAPI, Django), interfaces web
+            reativas com React, Next.js e TypeScript, modelagem de bancos de dados relacionais e vetoriais
+            (PostgreSQL, Supabase, pgvector), testes automatizados, CI/CD com GitHub Actions e algoritmos de
+            otimização combinatória. Na frente de Dados &amp; IA, desenvolvo pipelines Lakehouse na Arquitetura
+            Medalhão (Databricks/PySpark) e agentes de IA generativa com RAG e Text-to-SQL.
+          </p>
+        </div>
+
+        <aside class="facts" aria-labelledby="fatos-titulo">
+          <h3 id="fatos-titulo">Em resumo</h3>
+          <dl>
+            <div>
+              <dt>Localização</dt>
+              <dd>Recife, PE — Brasil</dd>
+            </div>
+            <div>
+              <dt>Atuação atual</dt>
+              <dd>Visagio (VDev) e Yames</dd>
+            </div>
+            <div>
+              <dt>Graduação</dt>
+              <dd>Ciência da Computação — CESAR School</dd>
+            </div>
+            <div>
+              <dt>Idiomas</dt>
+              <dd>Português (nativo), Inglês (B1)</dd>
+            </div>
+          </dl>
+        </aside>
       </div>
     </section>
 
     <!-- Experiência profissional -->
-    <section class="container section" aria-labelledby="experiencia-titulo">
-      <h2 id="experiencia-titulo">Experiência</h2>
-      <ol class="timeline">
-        <li class="timeline-item">
-          <p class="timeline-period"><time datetime="2026-12-01">01/12/2026</time> <span class="timeline-now">atual</span></p>
-          <div class="timeline-body">
-            <h3>Estagiário</h3>
-            <p class="timeline-org">Visagio (VDev)</p>
+    <section class="section section--muted" aria-labelledby="experiencia-titulo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Carreira</p>
+            <h2 id="experiencia-titulo">Experiência profissional</h2>
           </div>
-        </li>
-        <li class="timeline-item">
-          <p class="timeline-period"><time datetime="2026-02">02/2026</time> <span class="timeline-now">atual</span></p>
-          <div class="timeline-body">
-            <h3>Estagiário de Dados e Negócios</h3>
-            <p class="timeline-org">Yames Brazil / Yames Agrícola</p>
-            <ul>
-              <li>Dashboards em Power BI para apoiar decisões da diretoria, alimentados por coleta automatizada de dados brutos e modelos paramétricos.</li>
-              <li>Estruturação e manutenção do banco de dados em nuvem com PostgreSQL (Supabase).</li>
-              <li>Aplicação full-stack (React, FastAPI, Vitest e CI com GitHub Actions) para precificação de exportações e centralização de métricas financeiras.</li>
-              <li>Levantamento de requisitos analíticos direto com as áreas de negócio.</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item timeline-item--current">
+            <article class="timeline-card">
+              <p class="timeline-period"><time datetime="2026-12-01">01/12/2026</time> – Atual</p>
+              <div class="timeline-body">
+                <h3>Estagiário <span class="status-tag">Atual</span></h3>
+                <p class="timeline-org">Visagio (VDev)</p>
+              </div>
+            </article>
+          </li>
+          <li class="timeline-item timeline-item--current">
+            <article class="timeline-card">
+              <p class="timeline-period"><time datetime="2026-02">02/2026</time> – Atual</p>
+              <div class="timeline-body">
+                <h3>Estagiário de Dados e Negócios <span class="status-tag">Atual</span></h3>
+                <p class="timeline-org">Yames Brazil / Yames Agrícola</p>
+                <ul>
+                  <li>Criação de dashboards em Power BI para suporte à tomada de decisão executiva, com fluxo automatizado de coleta de dados brutos e modelos paramétricos.</li>
+                  <li>Estruturação e manutenção de banco de dados em nuvem via PostgreSQL (Supabase).</li>
+                  <li>Desenvolvimento de aplicação full-stack (React, FastAPI, Vitest e CI via GitHub Actions) voltada à precificação estratégica de exportações e centralização de métricas financeiras.</li>
+                  <li>Atuação direta junto às áreas de negócio para levantamento de requisitos analíticos.</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <!-- Formação acadêmica e idiomas -->
-    <section class="container section" aria-labelledby="formacao-titulo">
-      <h2 id="formacao-titulo">Formação e idiomas</h2>
-      <ol class="timeline">
-        <li class="timeline-item">
-          <p class="timeline-period"><time datetime="2026-08">08/2026</time> a <time datetime="2030-12">12/2030</time></p>
-          <div class="timeline-body">
-            <h3>Bacharelado em Ciência da Computação</h3>
-            <p class="timeline-org">CESAR School, em andamento (transferência externa)</p>
+    <section class="section" aria-labelledby="formacao-titulo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Educação</p>
+            <h2 id="formacao-titulo">Formação acadêmica &amp; idiomas</h2>
           </div>
-        </li>
-        <li class="timeline-item">
-          <p class="timeline-period"><time datetime="2023-02">02/2023</time> a <time datetime="2026-07">07/2026</time></p>
-          <div class="timeline-body">
-            <h3>Bacharelado em Ciência da Computação</h3>
-            <p class="timeline-org">Universidade Católica de Pernambuco (UNICAP), cursado até o 6º período</p>
-          </div>
-        </li>
-        <li class="timeline-item">
-          <p class="timeline-period"><time datetime="2023-02">02/2023</time> a <time datetime="2025-12">12/2025</time></p>
-          <div class="timeline-body">
-            <h3>Inglês, nível B1</h3>
-            <p class="timeline-org">Senac PE</p>
-          </div>
-        </li>
-      </ol>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item timeline-item--current">
+            <article class="timeline-card">
+              <p class="timeline-period"><time datetime="2026-08">08/2026</time> – <time datetime="2030-12">12/2030</time></p>
+              <div class="timeline-body">
+                <h3>Bacharelado em Ciência da Computação <span class="status-tag">Em andamento</span></h3>
+                <p class="timeline-org">CESAR School</p>
+                <p>Ingresso via transferência externa.</p>
+              </div>
+            </article>
+          </li>
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <p class="timeline-period"><time datetime="2023-02">02/2023</time> – <time datetime="2026-07">07/2026</time></p>
+              <div class="timeline-body">
+                <h3>Bacharelado em Ciência da Computação</h3>
+                <p class="timeline-org">Universidade Católica de Pernambuco (UNICAP)</p>
+                <p>Cursado até o 6º período.</p>
+              </div>
+            </article>
+          </li>
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <p class="timeline-period"><time datetime="2023-02">02/2023</time> – <time datetime="2025-12">12/2025</time></p>
+              <div class="timeline-body">
+                <h3>Inglês — Nível B1</h3>
+                <p class="timeline-org">Senac PE</p>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <!-- Certificações e participações -->
-    <section class="container section" aria-labelledby="certificacoes-titulo">
-      <h2 id="certificacoes-titulo">Certificações e eventos</h2>
-      <ul class="rows">
-        <li>
-          <p class="row-meta"><time datetime="2026-03">03/2026</time></p>
+    <section class="section section--muted" aria-labelledby="certificacoes-titulo">
+      <div class="container">
+        <div class="section-header">
           <div>
-            <p class="row-title">NLW Operator: Trilha Visão Computacional com Python</p>
-            <p class="row-sub">Rocketseat</p>
+            <p class="eyebrow">Desenvolvimento contínuo</p>
+            <h2 id="certificacoes-titulo">Certificações &amp; participações</h2>
           </div>
-        </li>
-        <li>
-          <p class="row-meta"><time datetime="2025-11">11/2025</time></p>
-          <div>
-            <p class="row-title">Apresentação da pesquisa PIBIC (IA) no <mark>IBRACON 2025</mark></p>
-            <p class="row-sub">Iniciação científica em visão computacional</p>
-          </div>
-        </li>
-        <li>
-          <p class="row-meta"><time datetime="2025-10">10/2025</time></p>
-          <div>
-            <p class="row-title">Versionamento de Código com Git e GitHub</p>
-            <p class="row-sub">DIO</p>
-          </div>
-        </li>
-        <li>
-          <p class="row-meta"><time datetime="2025-05">05/2025</time></p>
-          <div>
-            <p class="row-title">Hacker Cidadão 13.0</p>
-            <p class="row-sub">EMPREL</p>
-          </div>
-        </li>
-      </ul>
+        </div>
+
+        <div class="card-grid">
+          <article class="card cert-card">
+            <h3>NLW Operator — Trilha Visão Computacional com Python</h3>
+            <p class="cert-issuer">Rocketseat</p>
+            <p class="cert-date"><time datetime="2026-03">03/2026</time></p>
+          </article>
+          <article class="card cert-card">
+            <h3>Apresentação PIBIC (IA) no IBRACON 2025</h3>
+            <p class="cert-issuer">IBRACON 2025 · Iniciação Científica (PIBIC)</p>
+            <p class="cert-date"><time datetime="2025-11">11/2025</time></p>
+          </article>
+          <article class="card cert-card">
+            <h3>Versionamento de Código com Git e GitHub</h3>
+            <p class="cert-issuer">DIO</p>
+            <p class="cert-date"><time datetime="2025-10">10/2025</time></p>
+          </article>
+          <article class="card cert-card">
+            <h3>Hacker Cidadão 13.0</h3>
+            <p class="cert-issuer">EMPREL</p>
+            <p class="cert-date"><time datetime="2025-05">05/2025</time></p>
+          </article>
+        </div>
+      </div>
     </section>
 
     <!-- Stack tecnológica -->
-    <section class="container section" aria-labelledby="stack-titulo">
-      <h2 id="stack-titulo">Stack</h2>
-      <dl class="rows stack">
-        <div>
-          <dt>Linguagens</dt>
-          <dd>Python, TypeScript, JavaScript, SQL, Java, C, C++</dd>
+    <section class="section" aria-labelledby="stack-titulo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Ferramentas</p>
+            <h2 id="stack-titulo">Stack tecnológica</h2>
+            <p class="section-intro">Tecnologias organizadas por categoria de uso.</p>
+          </div>
         </div>
-        <div>
-          <dt>Front-end e mobile</dt>
-          <dd>React, Next.js, React Native, Vite, TanStack Query, Tailwind CSS, shadcn/ui, Mantine, CSS Modules, HTML5, CSS3</dd>
+
+        <div class="card-grid">
+          <article class="card stack-card">
+            <h3>Linguagens</h3>
+            <ul class="badge-list">
+              <li class="badge">Python</li>
+              <li class="badge">TypeScript</li>
+              <li class="badge">JavaScript</li>
+              <li class="badge">SQL</li>
+              <li class="badge">Java</li>
+              <li class="badge">C</li>
+              <li class="badge">C++</li>
+            </ul>
+          </article>
+          <article class="card stack-card">
+            <h3>Front-end &amp; Mobile</h3>
+            <ul class="badge-list">
+              <li class="badge">React</li>
+              <li class="badge">Next.js</li>
+              <li class="badge">React Native</li>
+              <li class="badge">Vite</li>
+              <li class="badge">TanStack Query</li>
+              <li class="badge">Tailwind CSS</li>
+              <li class="badge">shadcn/ui</li>
+              <li class="badge">Mantine</li>
+              <li class="badge">CSS Modules</li>
+              <li class="badge">HTML5</li>
+              <li class="badge">CSS3</li>
+            </ul>
+          </article>
+          <article class="card stack-card">
+            <h3>Back-end &amp; Dados</h3>
+            <ul class="badge-list">
+              <li class="badge">FastAPI</li>
+              <li class="badge">Django</li>
+              <li class="badge">Node.js</li>
+              <li class="badge">REST APIs</li>
+              <li class="badge">Pydantic</li>
+              <li class="badge">SQLAlchemy</li>
+              <li class="badge">Prisma ORM</li>
+              <li class="badge">PostgreSQL</li>
+              <li class="badge">pgvector</li>
+              <li class="badge">Supabase</li>
+              <li class="badge">MySQL</li>
+              <li class="badge">SQLite</li>
+              <li class="badge">Databricks</li>
+              <li class="badge">PySpark</li>
+              <li class="badge">Delta Lake</li>
+              <li class="badge">Power BI</li>
+              <li class="badge">Looker Studio</li>
+            </ul>
+          </article>
+          <article class="card stack-card">
+            <h3>IA, GenAI &amp; Data Science</h3>
+            <ul class="badge-list">
+              <li class="badge">LangGraph</li>
+              <li class="badge">PydanticAI</li>
+              <li class="badge">RAG &amp; Text-to-SQL</li>
+              <li class="badge">OpenRouter</li>
+              <li class="badge">Keras/TensorFlow</li>
+              <li class="badge">Jupyter</li>
+            </ul>
+          </article>
+          <article class="card stack-card">
+            <h3>DevOps, Testes &amp; Ferramentas</h3>
+            <ul class="badge-list">
+              <li class="badge">Docker</li>
+              <li class="badge">Git</li>
+              <li class="badge">GitFlow</li>
+              <li class="badge">GitHub Actions (CI)</li>
+              <li class="badge">Pytest</li>
+              <li class="badge">Vitest</li>
+              <li class="badge">uv</li>
+              <li class="badge">Vercel</li>
+              <li class="badge">Linux</li>
+              <li class="badge">Scrum</li>
+              <li class="badge">Figma</li>
+            </ul>
+          </article>
         </div>
-        <div>
-          <dt>Back-end e dados</dt>
-          <dd>FastAPI, Django, Node.js, REST APIs, Pydantic, SQLAlchemy, Prisma ORM, PostgreSQL, pgvector, Supabase, MySQL, SQLite, Databricks, PySpark, Delta Lake, Power BI, Looker Studio</dd>
-        </div>
-        <div>
-          <dt>IA e ciência de dados</dt>
-          <dd>LangGraph, PydanticAI, RAG, Text-to-SQL, OpenRouter, Keras/TensorFlow, Jupyter</dd>
-        </div>
-        <div>
-          <dt>DevOps, testes e ferramentas</dt>
-          <dd>Docker, Git, GitFlow, GitHub Actions, Pytest, Vitest, uv, Vercel, Linux, Scrum, Figma</dd>
-        </div>
-      </dl>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <address>
-        <p class="footer-cta">Quer conversar? Me manda um e-mail: <a href="mailto:nunnowdcarvalho@gmail.com">nunnowdcarvalho@gmail.com</a></p>
-      </address>
-      <div class="footer-bottom">
-        <p>© 2026 Nunno Wakiyama · Recife, PE</p>
-        <ul class="inline-links">
-          <li><a class="ext-link" href="https://github.com/nunnowdc" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (abre em nova aba)</span></a></li>
-          <li><a class="ext-link" href="https://www.linkedin.com/in/nunnowakiyama/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (abre em nova aba)</span></a></li>
-        </ul>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">NW</span>
+          <span class="brand-text">Nunno Wakiyama</span>
+        </a>
+        <p>Engenharia de software full-stack, dados e inteligência artificial aplicadas a problemas reais de negócio.</p>
       </div>
+      <nav aria-label="Mapa do site">
+        <p class="footer-title">Navegação</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="projetos.html">Projetos</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="footer-title">Contato</p>
+        <address>
+          <ul class="footer-links">
+            <li><a href="mailto:nunnowdcarvalho@gmail.com">nunnowdcarvalho@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/nunnowakiyama/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <li><a href="https://github.com/nunnowdc" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+          </ul>
+        </address>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Nunno Wakiyama. Todos os direitos reservados.</p>
+      <p>Desenvolvido com HTML5, CSS3 e JavaScript puro.</p>
     </div>
   </footer>
 </body>
