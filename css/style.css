@@ -747,6 +747,14 @@ textarea {
   color: var(--color-text-muted);
 }
 
+/* Destaque em dourado (usado no PIBIC / IBRACON) */
+mark {
+  padding: 0.05em 0.4em;
+  background-color: #ffc300;
+  color: #0d1b2a;
+  font-weight: 600;
+}
+
 /* Card de projeto */
 .project-card {
   gap: 1rem;
@@ -784,6 +792,31 @@ textarea {
 
 .project-link {
   font-size: 0.9375rem;
+}
+
+/* Projeto em destaque (PIBIC): ocupa a linha inteira, com borda dourada */
+.project-card--featured {
+  grid-column: 1 / -1;
+  border-color: var(--color-accent);
+  border-left: 6px solid var(--color-accent);
+}
+
+.project-card--featured h3 {
+  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+}
+
+.project-card--featured > p:not(.project-meta) {
+  max-width: 52rem;
+}
+
+.project-highlight {
+  font-weight: 500;
+}
+
+/* Certificação em destaque (apresentação no IBRACON) */
+.cert-card--featured {
+  border-color: var(--color-accent);
+  border-left: 6px solid var(--color-accent);
 }
 
 /* Link de repositório ainda não publicado */
